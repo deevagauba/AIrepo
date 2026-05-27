@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Features{% endblock %}
+{% block page_title %}<i class="fa-solid fa-wand-magic-sparkles"></i> Features{% endblock %}
+
+{% macro features_body() %}
+<div class="public-page">
+  <div class="page-hero-sm">
+    <div class="section-label">Platform Features</div>
+    <h1 class="page-hero-title">Everything you need to<br><span class="gradient-text">explore GitHub</span></h1>
+    <p class="page-hero-sub">All features are completely free — no limits, no tiers, no paywalls.</p>
+  </div>
+
+  <div class="features-big-grid">
+    <div class="feat-big-card accent-blue">
+      <div class="feat-big-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h3>AI-Enhanced Search</h3>
+      <p>Search GitHub's 100M+ repositories by topic, language, or use case. Results ranked by stars, forks, and recency for maximum relevance.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> Real-time GitHub API queries</li>
+        <li><i class="fa-solid fa-check"></i> Up to 9 results per search</li>
+        <li><i class="fa-solid fa-check"></i> Smart AI insight summaries</li>
+        <li><i class="fa-solid fa-check"></i> Quick-tag shortcuts</li>
+      </ul>
+    </div>
+    <div class="feat-big-card accent-purple">
+      <div class="feat-big-icon"><i class="fa-solid fa-database"></i></div>
+      <h3>SQLite3 Database</h3>
+      <p>Full local database with 5 tables. All data is stored in a single portable <code>.db</code> file — no server, no cloud required.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> Users & authentication</li>
+        <li><i class="fa-solid fa-check"></i> Full search history</li>
+        <li><i class="fa-solid fa-check"></i> Saved repositories</li>
+        <li><i class="fa-solid fa-check"></i> Activity audit log</li>
+      </ul>
+    </div>
+    <div class="feat-big-card accent-green">
+      <div class="feat-big-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Secure Authentication</h3>
+      <p>Industry-standard security with SHA-256 password hashing, secure session management, and role-based access control.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> SHA-256 hashed passwords</li>
+        <li><i class="fa-solid fa-check"></i> Flask session management</li>
+        <li><i class="fa-solid fa-check"></i> Admin / User roles</li>
+        <li><i class="fa-solid fa-check"></i> Activity logging</li>
+      </ul>
+    </div>
+    <div class="feat-big-card accent-yellow">
+      <div class="feat-big-icon"><i class="fa-solid fa-bookmark"></i></div>
+      <h3>Repo Management</h3>
+      <p>Save your favorite repositories with one click. View full search history and re-run past searches instantly.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> One-click save / unsave</li>
+        <li><i class="fa-solid fa-check"></i> Full search history log</li>
+        <li><i class="fa-solid fa-check"></i> Delete history entries</li>
+        <li><i class="fa-solid fa-check"></i> Quick re-search</li>
+      </ul>
+    </div>
+    <div class="feat-big-card accent-red">
+      <div class="feat-big-icon"><i class="fa-solid fa-crown"></i></div>
+      <h3>Admin Panel</h3>
+      <p>Full platform control: manage users, view activity logs, toggle accounts, and monitor contact messages.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> User management</li>
+        <li><i class="fa-solid fa-check"></i> Activity audit log</li>
+        <li><i class="fa-solid fa-check"></i> Platform-wide stats</li>
+        <li><i class="fa-solid fa-check"></i> Contact messages inbox</li>
+      </ul>
+    </div>
+    <div class="feat-big-card accent-cyan">
+      <div class="feat-big-icon"><i class="fa-solid fa-user-gear"></i></div>
+      <h3>User Profiles</h3>
+      <p>Personalized profiles with bio, search stats, and password management — all stored in SQLite3.</p>
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> Edit name & bio</li>
+        <li><i class="fa-solid fa-check"></i> Change password securely</li>
+        <li><i class="fa-solid fa-check"></i> Personal stats dashboard</li>
+        <li><i class="fa-solid fa-check"></i> Join date & last login</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-section" style="padding-top:0">
+    <div class="cta-box">
+      <h2>All features. Always free.</h2>
+      <p>Create an account now and unlock the full RepoAI platform.</p>
+      <div class="cta-actions">
+        <a href="{{ url_for('signup') }}" class="btn-hero-primary"><i class="fa-solid fa-rocket"></i> Get Started Free</a>
+        <a href="{{ url_for('contact') }}" class="btn-hero-outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% block auth_content %}{{ features_body() }}{% endblock %}
+{% block content %}{{ features_body() }}{% endblock %}

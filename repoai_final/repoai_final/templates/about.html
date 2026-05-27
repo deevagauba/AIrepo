@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block page_title %}<i class="fa-solid fa-circle-info"></i> About{% endblock %}
+{% block auth_content %}
+<div class="public-page">
+
+  <div class="page-hero-sm">
+    <div class="section-label">About RepoAI</div>
+    <h1 class="page-hero-title">Built for developers,<br><span class="gradient-text">by developers</span></h1>
+    <p class="page-hero-sub">An open-source GitHub repository analyzer powered by Flask, SQLite3, and the GitHub API.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text-col">
+      <h2>What is RepoAI?</h2>
+      <p>RepoAI is a free, self-hostable web application that lets you search, analyze, and bookmark GitHub repositories. It provides intelligent summaries and rankings — helping you find the best open-source projects for any use case.</p>
+      <p>Built with <strong>Flask</strong> on the backend and a <strong>SQLite3</strong> database, RepoAI stores all your searches, saved repos, and user data locally with zero external dependencies.</p>
+
+      <h2 style="margin-top:32px">Our Mission</h2>
+      <p>We believe every developer deserves fast, free access to GitHub's immense repository ecosystem. RepoAI removes the noise — no ads, no paywalls, no tracking. Just clean, fast repo discovery.</p>
+
+      <div class="about-tags">
+        <span class="tag"><i class="fa-brands fa-python"></i> Python / Flask</span>
+        <span class="tag"><i class="fa-solid fa-database"></i> SQLite3</span>
+        <span class="tag"><i class="fa-brands fa-github"></i> GitHub API</span>
+        <span class="tag"><i class="fa-solid fa-lock"></i> SHA-256 Auth</span>
+        <span class="tag"><i class="fa-solid fa-code"></i> Open Source</span>
+      </div>
+    </div>
+
+    <div class="about-cards-col">
+      <div class="about-stat-card">
+        <div class="about-stat-icon" style="color:var(--accent)"><i class="fa-solid fa-bolt"></i></div>
+        <div class="about-stat-val">100%</div>
+        <div class="about-stat-label">Free Forever</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-icon" style="color:#a78bfa"><i class="fa-solid fa-database"></i></div>
+        <div class="about-stat-val">SQLite3</div>
+        <div class="about-stat-label">Local Database</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-icon" style="color:#34d399"><i class="fa-brands fa-github"></i></div>
+        <div class="about-stat-val">Live</div>
+        <div class="about-stat-label">GitHub API</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-icon" style="color:#fbbf24"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="about-stat-val">Secure</div>
+        <div class="about-stat-label">Auth System</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <h2 class="section-title" style="text-align:center">Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <i class="fa-brands fa-python tech-icon"></i>
+        <h4>Python & Flask</h4>
+        <p>Lightweight WSGI framework powering all routes, authentication, and API logic.</p>
+      </div>
+      <div class="tech-card">
+        <i class="fa-solid fa-database tech-icon"></i>
+        <h4>SQLite3</h4>
+        <p>Embedded relational database with 5 tables: users, search history, saved repos, activity logs, and contact messages.</p>
+      </div>
+      <div class="tech-card">
+        <i class="fa-brands fa-github tech-icon"></i>
+        <h4>GitHub REST API</h4>
+        <p>Real-time repository search with stars, forks, language, topics, and license data.</p>
+      </div>
+      <div class="tech-card">
+        <i class="fa-solid fa-palette tech-icon"></i>
+        <h4>Custom CSS</h4>
+        <p>Dark theme UI with animated particle background, responsive layout, and smooth transitions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section" style="padding-top:0">
+    <div class="cta-box">
+      <h2>Start exploring for free</h2>
+      <p>Create an account and start discovering the best GitHub repositories instantly.</p>
+      <div class="cta-actions">
+        <a href="{{ url_for('signup') }}" class="btn-hero-primary"><i class="fa-solid fa-rocket"></i> Get Started Free</a>
+        <a href="{{ url_for('features') }}" class="btn-hero-outline">See Features</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+{% block content %}
+<div class="public-page about-authenticated">
+  <div class="page-hero-sm" style="padding-top:0">
+    <div class="section-label">About RepoAI</div>
+    <h1 class="page-hero-title">Built for developers,<br><span class="gradient-text">by developers</span></h1>
+  </div>
+  <div class="about-grid">
+    <div class="about-text-col">
+      <h2>What is RepoAI?</h2>
+      <p>RepoAI is a free, self-hostable web application built with <strong>Flask</strong> and <strong>SQLite3</strong>. It lets you search, analyze, and bookmark GitHub repositories — saving full history and metadata locally.</p>
+      <p>The database stores 5 tables: <code>users</code>, <code>search_history</code>, <code>saved_repos</code>, <code>activity_log</code>, and <code>contact_messages</code> — all in a single local <code>.db</code> file.</p>
+      <h2 style="margin-top:32px">Tech Stack</h2>
+      <div class="about-tags">
+        <span class="tag"><i class="fa-brands fa-python"></i> Python / Flask</span>
+        <span class="tag"><i class="fa-solid fa-database"></i> SQLite3</span>
+        <span class="tag"><i class="fa-brands fa-github"></i> GitHub API</span>
+        <span class="tag"><i class="fa-solid fa-lock"></i> SHA-256 Auth</span>
+        <span class="tag"><i class="fa-solid fa-code"></i> Open Source</span>
+      </div>
+    </div>
+    <div class="about-cards-col">
+      <div class="about-stat-card"><div class="about-stat-icon" style="color:var(--accent)"><i class="fa-solid fa-bolt"></i></div><div class="about-stat-val">100%</div><div class="about-stat-label">Free Forever</div></div>
+      <div class="about-stat-card"><div class="about-stat-icon" style="color:#a78bfa"><i class="fa-solid fa-database"></i></div><div class="about-stat-val">SQLite3</div><div class="about-stat-label">Local Database</div></div>
+      <div class="about-stat-card"><div class="about-stat-icon" style="color:#34d399"><i class="fa-brands fa-github"></i></div><div class="about-stat-val">Live</div><div class="about-stat-label">GitHub API</div></div>
+      <div class="about-stat-card"><div class="about-stat-icon" style="color:#fbbf24"><i class="fa-solid fa-shield-halved"></i></div><div class="about-stat-val">Secure</div><div class="about-stat-label">Auth System</div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

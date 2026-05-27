@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block auth_content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Powered by GitHub API + SQLite3</div>
+    <h1 class="hero-title">
+      Discover the<br>
+      <span class="gradient-text">Best GitHub Repos</span><br>
+      with AI Insights
+    </h1>
+    <p class="hero-sub">
+      RepoAI analyzes thousands of GitHub repositories in seconds — giving you intelligent summaries,
+      star rankings, and tech-stack insights. 100% free, no credit card required.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('signup') }}" class="btn-hero-primary">
+        <i class="fa-solid fa-rocket"></i> Start for Free
+      </a>
+      <a href="{{ url_for('about') }}" class="btn-hero-outline">
+        Learn More <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span>100%</span><small>Free Forever</small></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span>GitHub</span><small>Live API</small></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span>SQLite3</span><small>Local Database</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-mock">
+      <div class="mock-topbar">
+        <div class="mock-dot red"></div><div class="mock-dot yellow"></div><div class="mock-dot green"></div>
+        <span class="mock-url">repoai.app/dashboard</span>
+      </div>
+      <div class="mock-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span class="mock-query">machine learning python</span>
+        <button class="mock-btn">Analyze ⚡</button>
+      </div>
+      <div class="mock-insight">
+        <i class="fa-solid fa-wand-magic-sparkles" style="color:#a78bfa"></i>
+        <span><strong>9 repos</strong> found · Top: <strong>scikit-learn</strong> — 58,421 ⭐</span>
+      </div>
+      <div class="mock-repos">
+        <div class="mock-repo">
+          <div class="mock-repo-name"><i class="fa-brands fa-github"></i> scikit-learn/scikit-learn</div>
+          <div class="mock-repo-meta"><span>⭐ 58.4k</span><span>🔀 25.1k</span><span>Python</span></div>
+        </div>
+        <div class="mock-repo">
+          <div class="mock-repo-name"><i class="fa-brands fa-github"></i> tensorflow/tensorflow</div>
+          <div class="mock-repo-meta"><span>⭐ 182k</span><span>🔀 73.4k</span><span>C++</span></div>
+        </div>
+        <div class="mock-repo">
+          <div class="mock-repo-name"><i class="fa-brands fa-github"></i> pytorch/pytorch</div>
+          <div class="mock-repo-meta"><span>⭐ 79.2k</span><span>🔀 21.3k</span><span>Python</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-strip">
+  <div class="strip-inner">
+    <div class="strip-card">
+      <div class="strip-icon" style="color:var(--accent)"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <h3>Lightning Search</h3>
+      <p>Query GitHub's entire repository index in under 2 seconds with intelligent ranking.</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon" style="color:#a78bfa"><i class="fa-solid fa-database"></i></div>
+      <h3>SQLite3 Powered</h3>
+      <p>All your searches, saved repos, and history stored locally in a fast SQLite3 database.</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon" style="color:#34d399"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Secure Auth</h3>
+      <p>SHA-256 hashed passwords, session management, and full admin panel included.</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon" style="color:#fbbf24"><i class="fa-solid fa-bookmark"></i></div>
+      <h3>Save & Track</h3>
+      <p>Bookmark your favorite repositories and track full search history with one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">Three steps to find your ideal repo</h2>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon"><i class="fa-solid fa-user-plus"></i></div>
+      <h3>Create Account</h3>
+      <p>Sign up for free in seconds. No credit card, no trial — just your email and a password.</p>
+    </div>
+    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h3>Search Anything</h3>
+      <p>Type any topic, language, or use case. Our AI-enhanced search fetches the top repositories.</p>
+    </div>
+    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon"><i class="fa-solid fa-bookmark"></i></div>
+      <h3>Save & Explore</h3>
+      <p>Bookmark repos you love, revisit search history, and build your personal repository library.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Ready to explore GitHub smarter?</h2>
+    <p>Join thousands of developers using RepoAI to discover the best open source projects.</p>
+    <div class="cta-actions">
+      <a href="{{ url_for('signup') }}" class="btn-hero-primary">
+        <i class="fa-solid fa-rocket"></i> Create Free Account
+      </a>
+      <a href="{{ url_for('login') }}" class="btn-hero-outline">Sign In</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-split-left">
+    <div class="auth-brand-big">
+      <div class="brand-icon-lg"><i class="fa-solid fa-code-branch"></i></div>
+      <h1>Repo<span class="brand-ai">AI</span></h1>
+      <p>Your AI-powered GitHub repository explorer. Search, analyze, and save repos — free forever.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feat"><i class="fa-solid fa-bolt"></i> Instant GitHub search</div>
+      <div class="auth-feat"><i class="fa-solid fa-database"></i> SQLite3 powered storage</div>
+      <div class="auth-feat"><i class="fa-solid fa-bookmark"></i> Save & track repos</div>
+      <div class="auth-feat"><i class="fa-solid fa-lock"></i> Secure authentication</div>
+    </div>
+  </div>
+  <div class="auth-split-right">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-sub">Sign in to your RepoAI account</p>
+      </div>
+
+      {% if request.args.get('registered') %}
+      <div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> Account created! You can now sign in.</div>
+      {% endif %}
+      {% if error %}
+      <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <div class="field-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="toggle-pw" onclick="togglePw(this)"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="{{ url_for('signup') }}">Create one →</a>
+      </div>
+      <div class="auth-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        Admin demo: <code>admin@repoai.com</code> / <code>admin123</code>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function togglePw(btn) {
+  const input = btn.previousElementSibling;
+  input.type = input.type === 'text' ? 'password' : 'text';
+  btn.innerHTML = input.type === 'text' ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+}
+</script>
+{% endblock %}

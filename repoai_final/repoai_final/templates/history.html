@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Search History{% endblock %}
+{% block page_title %}<i class="fa-solid fa-clock-rotate-left"></i> Search History{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div class="section-card-header">
+    <h3>All Searches <span class="count-pill">{{ history|length }}</span></h3>
+    {% if history %}
+    <button class="btn-xs btn-danger-outline" onclick="clearAllHistory()">
+      <i class="fa-solid fa-trash"></i> Clear All
+    </button>
+    {% endif %}
+  </div>
+  {% if history %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Query</th>
+          <th>Results</th>
+          <th>Date & Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable">
+        {% for h in history %}
+        <tr id="row-{{ h.id }}">
+          <td class="td-muted">{{ loop.index }}</td>
+          <td class="td-query"><i class="fa-solid fa-magnifying-glass"></i> {{ h.query }}</td>
+          <td><span class="count-pill">{{ h.repo_count }} repos</span></td>
+          <td class="td-muted">{{ h.searched_at[:16].replace('T',' ') }}</td>
+          <td class="td-actions">
+            <a href="{{ url_for('dashboard') }}" onclick="sessionStorage.setItem('autoSearch','{{ h.query }}')" class="btn-xs">
+              <i class="fa-solid fa-rotate"></i> Re-search
+            </a>
+            <button class="btn-xs btn-danger" onclick="deleteHistory({{ h.id }})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <p>No searches yet. Head to the <a href="{{ url_for('dashboard') }}">Dashboard</a> to start exploring!</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function deleteHistory(id) {
+  const res = await fetch(`/history/delete/${id}`, {method:'DELETE'});
+  const data = await res.json();
+  if (data.status === 'deleted') {
+    document.getElementById(`row-${id}`).remove();
+    showToast('Entry deleted.', 'info');
+  }
+}
+async function clearAllHistory() {
+  const rows = document.querySelectorAll('#historyTable tr');
+  for (const row of rows) {
+    const id = row.id.replace('row-', '');
+    await fetch(`/history/delete/${id}`, {method:'DELETE'});
+    row.remove();
+  }
+  showToast('History cleared.', 'info');
+}
+</script>
+{% endblock %}

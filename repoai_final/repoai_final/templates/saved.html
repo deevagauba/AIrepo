@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Saved Repos{% endblock %}
+{% block page_title %}<i class="fa-solid fa-bookmark"></i> Saved Repositories{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div class="section-card-header">
+    <h3>Your Saved Repos <span class="count-pill">{{ saved|length }}</span></h3>
+  </div>
+  {% if saved %}
+  <div class="repo-grid">
+    {% for r in saved %}
+    <div class="repo-card" id="saved-{{ r.id }}">
+      <div class="repo-card-top">
+        <div class="repo-name"><i class="fa-brands fa-github"></i> {{ r.repo_name }}</div>
+        <button class="save-btn saved" title="Remove" onclick="unsaveRepo({{ r.id }}, this)">
+          <i class="fa-solid fa-bookmark"></i>
+        </button>
+      </div>
+      <p class="repo-desc">{{ r.description or 'No description.' }}</p>
+      <div class="repo-meta">
+        {% if r.language %}<span><i class="fa-solid fa-code"></i> {{ r.language }}</span>{% endif %}
+        <span><i class="fa-solid fa-star"></i> {{ r.stars }}</span>
+        <span class="td-muted"><i class="fa-regular fa-calendar"></i> Saved {{ r.saved_at[:10] }}</span>
+      </div>
+      <a href="{{ r.repo_url }}" target="_blank" class="repo-link">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <i class="fa-solid fa-bookmark"></i>
+    <p>No saved repos yet. Search and bookmark repos from the <a href="{{ url_for('dashboard') }}">Dashboard</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function unsaveRepo(id, btn) {
+  await fetch(`/unsave_repo/${id}`, {method:'DELETE'});
+  document.getElementById(`saved-${id}`).style.opacity = '0';
+  setTimeout(() => document.getElementById(`saved-${id}`).remove(), 300);
+  showToast('Removed from saved.', 'info');
+}
+</script>
+{% endblock %}

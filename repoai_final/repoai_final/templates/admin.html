@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block page_title %}<i class="fa-solid fa-shield-halved"></i> Admin Panel{% endblock %}
+{% block content %}
+
+<!-- Stats -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(0,212,255,0.1);color:var(--accent)"><i class="fa-solid fa-users"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ stats.total_users }}</div><div class="stat-label">Total Users</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#34d399"><i class="fa-solid fa-user-check"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ stats.active_users }}</div><div class="stat-label">Active Users</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(124,58,237,0.1);color:#a78bfa"><i class="fa-solid fa-magnifying-glass"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ stats.total_searches }}</div><div class="stat-label">Total Searches</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#fbbf24"><i class="fa-solid fa-bookmark"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ stats.total_saved }}</div><div class="stat-label">Saved Repos</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#f87171"><i class="fa-solid fa-envelope"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ stats.messages }}</div><div class="stat-label">Messages</div></div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="admin-tabs">
+  <button class="admin-tab active" onclick="showTab('users',this)"><i class="fa-solid fa-users"></i> Users</button>
+  <button class="admin-tab" onclick="showTab('logs',this)"><i class="fa-solid fa-list-check"></i> Activity Log</button>
+  <button class="admin-tab" onclick="showTab('messages',this)"><i class="fa-solid fa-envelope"></i> Messages <span class="tab-badge">{{ stats.messages }}</span></button>
+  <button class="admin-tab" onclick="showTab('database',this)"><i class="fa-solid fa-database"></i> DB Status</button>
+</div>
+
+<!-- Users Tab -->
+<div id="tab-users" class="admin-tab-content section-card">
+  <div class="section-card-header"><h3>User Management</h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Last Login</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr id="user-row-{{ u.id }}">
+          <td class="td-muted">{{ u.id }}</td>
+          <td><strong>{{ u.name }}</strong></td>
+          <td class="td-muted">{{ u.email }}</td>
+          <td><span class="role-pill role-{{ u.role }}">{{ u.role|capitalize }}</span></td>
+          <td><span class="status-pill {% if u.is_active %}status-active{% else %}status-inactive{% endif %}">
+            {% if u.is_active %}Active{% else %}Suspended{% endif %}
+          </span></td>
+          <td class="td-muted">{{ u.created_at[:10] }}</td>
+          <td class="td-muted">{{ u.last_login[:10] if u.last_login else '—' }}</td>
+          <td class="td-actions">
+            <button class="btn-xs" onclick="toggleUser({{ u.id }})">
+              {% if u.is_active %}<i class="fa-solid fa-ban"></i> Suspend{% else %}<i class="fa-solid fa-check"></i> Activate{% endif %}
+            </button>
+            {% if u.role != 'admin' %}
+            <button class="btn-xs btn-danger" onclick="deleteUser({{ u.id }})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Logs Tab -->
+<div id="tab-logs" class="admin-tab-content section-card" style="display:none">
+  <div class="section-card-header"><h3>Activity Log <span class="hint-text">(last 100)</span></h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead>
+      <tbody>
+        {% for l in logs %}
+        <tr>
+          <td class="td-muted">{{ l.logged_at[:16].replace('T',' ') }}</td>
+          <td><strong>{{ l.name }}</strong><br><small class="td-muted">{{ l.email }}</small></td>
+          <td><span class="action-pill action-{{ l.action|lower }}">{{ l.action }}</span></td>
+          <td class="td-muted">{{ l.detail }}</td>
+          <td class="td-muted">{{ l.ip_address }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Messages Tab -->
+<div id="tab-messages" class="admin-tab-content section-card" style="display:none">
+  <div class="section-card-header"><h3>Contact Messages</h3></div>
+  {% if messages %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th></tr></thead>
+      <tbody>
+        {% for m in messages %}
+        <tr>
+          <td class="td-muted">{{ m.sent_at[:10] }}</td>
+          <td><strong>{{ m.name }}</strong></td>
+          <td class="td-muted">{{ m.email }}</td>
+          <td>{{ m.subject }}</td>
+          <td class="td-muted msg-preview">{{ m.message[:100] }}{% if m.message|length > 100 %}…{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><i class="fa-solid fa-envelope"></i><p>No messages yet.</p></div>
+  {% endif %}
+</div>
+
+<!-- DB Tab -->
+<div id="tab-database" class="admin-tab-content section-card" style="display:none">
+  <div class="section-card-header">
+    <h3><i class="fa-solid fa-database"></i> SQLite3 Database Status</h3>
+    <button class="btn-xs" onclick="loadDbStatus()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+  </div>
+  <div id="db-status-content">
+    <div class="empty-state"><i class="fa-solid fa-database"></i><p>Click Refresh to load database info.</p></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.admin-tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).style.display = 'block';
+  btn.classList.add('active');
+}
+
+async function toggleUser(id) {
+  const res = await fetch(`/admin/toggle_user/${id}`, {method:'POST'});
+  if ((await res.json()).status === 'ok') { location.reload(); }
+}
+
+async function deleteUser(id) {
+  if (!confirm('Delete this user and all their data?')) return;
+  const res = await fetch(`/admin/delete_user/${id}`, {method:'DELETE'});
+  const data = await res.json();
+  if (data.status === 'deleted') {
+    document.getElementById(`user-row-${id}`).remove();
+    showToast('User deleted.', 'success');
+  } else { showToast(data.error || 'Error', 'error'); }
+}
+
+async function loadDbStatus() {
+  const res = await fetch('/api/db_status');
+  const data = await res.json();
+  if (data.status === 'ok') {
+    let html = `<div class="db-info"><div class="db-path"><i class="fa-solid fa-folder"></i> <code>${data.db_path}</code></div><div class="db-tables">`;
+    for (const [table, count] of Object.entries(data.tables)) {
+      html += `<div class="db-table-row"><span class="db-table-name"><i class="fa-solid fa-table"></i> ${table}</span><span class="count-pill">${count} rows</span></div>`;
+    }
+    html += '</div></div>';
+    document.getElementById('db-status-content').innerHTML = html;
+  } else { showToast(data.message, 'error'); }
+}
+</script>
+{% endblock %}

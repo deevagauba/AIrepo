@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block page_title %}<i class="fa-solid fa-envelope"></i> Contact{% endblock %}
+
+{% macro contact_body() %}
+<div class="public-page">
+  <div class="page-hero-sm">
+    <div class="section-label">Get In Touch</div>
+    <h1 class="page-hero-title">We'd love to<br><span class="gradient-text">hear from you</span></h1>
+    <p class="page-hero-sub">Send us a message — your feedback, ideas, and questions are stored directly in our SQLite3 database.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info-col">
+      <div class="contact-info-card">
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+        <h4>Email Us</h4>
+        <p>admin@repoai.com</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+        <h4>GitHub</h4>
+        <p>github.com/repoai</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon"><i class="fa-solid fa-circle-info"></i></div>
+        <h4>Response Time</h4>
+        <p>Usually within 24 hours</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon"><i class="fa-solid fa-database"></i></div>
+        <h4>Data Storage</h4>
+        <p>Messages saved to local SQLite3 — no third-party services</p>
+      </div>
+    </div>
+
+    <div class="contact-form-col">
+      {% if success %}
+      <div class="alert alert-success" style="margin-bottom:24px">
+        <i class="fa-solid fa-circle-check"></i>
+        Message sent! We'll get back to you soon. Your message is stored in our database.
+      </div>
+      {% endif %}
+      {% if error %}
+      <div class="alert alert-error" style="margin-bottom:24px">
+        <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" class="contact-form">
+        <div class="form-row">
+          <div class="field-group">
+            <label>Your Name</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" name="name" placeholder="John Doe" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Subject</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-tag input-icon"></i>
+            <input type="text" name="subject" placeholder="Feature request, bug report, general question..." required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Message</label>
+          <div class="input-wrap textarea-wrap">
+            <i class="fa-solid fa-message input-icon" style="top:14px"></i>
+            <textarea name="message" rows="6" placeholder="Tell us what's on your mind..." required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% block auth_content %}{{ contact_body() }}{% endblock %}
+{% block content %}{{ contact_body() }}{% endblock %}

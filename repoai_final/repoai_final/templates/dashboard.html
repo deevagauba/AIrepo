@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}<i class="fa-solid fa-gauge-high"></i> Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(0,212,255,0.1);color:var(--accent)"><i class="fa-solid fa-magnifying-glass"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ total_searches }}</div><div class="stat-label">Total Searches</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(124,58,237,0.1);color:#a78bfa"><i class="fa-solid fa-bookmark"></i></div>
+    <div class="stat-body"><div class="stat-value">{{ total_saved }}</div><div class="stat-label">Saved Repos</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#34d399"><i class="fa-brands fa-github"></i></div>
+    <div class="stat-body"><div class="stat-value">Live</div><div class="stat-label">GitHub API</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#fbbf24"><i class="fa-solid fa-database"></i></div>
+    <div class="stat-body"><div class="stat-value">SQLite</div><div class="stat-label">Database</div></div>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="section-header">
+    <h2><i class="fa-solid fa-brain"></i> Analyze Repositories</h2>
+    <p>Search GitHub with AI-powered insights — results saved to your history automatically</p>
+  </div>
+  <div class="search-box-wrap">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass search-lead-icon"></i>
+      <input type="text" id="searchInput" placeholder="e.g. 'blockchain voting system', 'React dashboard', 'ML pipeline'..." autocomplete="off">
+      <button class="btn-search" id="searchBtn" onclick="doSearch()">
+        <span>Analyze</span> <i class="fa-solid fa-bolt-lightning"></i>
+      </button>
+    </div>
+    <div class="quick-tags">
+      <span>Trending:</span>
+      <button onclick="setQuery('Neural Networks')">Neural Networks</button>
+      <button onclick="setQuery('FastAPI REST API')">FastAPI</button>
+      <button onclick="setQuery('React dashboard')">React Dashboard</button>
+      <button onclick="setQuery('Machine Learning')">Machine Learning</button>
+      <button onclick="setQuery('Docker microservices')">Microservices</button>
+      <button onclick="setQuery('Rust systems programming')">Rust</button>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-state" style="display:none">
+    <div class="loader-ring"></div>
+    <p>Interrogating GitHub datastreams<span class="dots">...</span></p>
+  </div>
+
+  <div id="insight-box" class="insight-box" style="display:none">
+    <div class="insight-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+    <div id="insight-text"></div>
+  </div>
+
+  <div id="results-header" style="display:none" class="results-header">
+    <h3>Discovered Repositories</h3>
+    <span id="results-count" class="results-count-badge"></span>
+  </div>
+  <div class="repo-grid" id="repoGrid"></div>
+</div>
+
+{% if history %}
+<div class="section-card">
+  <div class="section-card-header">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Searches</h3>
+    <a href="{{ url_for('history') }}" class="link-muted">View all →</a>
+  </div>
+  <div class="history-chips">
+    {% for h in history[:8] %}
+    <button class="history-chip" onclick="setQuery('{{ h.query }}')">
+      <i class="fa-solid fa-magnifying-glass"></i> {{ h.query }}
+      <span class="chip-meta">{{ h.repo_count }} repos</span>
+    </button>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if saved %}
+<div class="section-card">
+  <div class="section-card-header">
+    <h3><i class="fa-solid fa-bookmark"></i> Saved Repositories</h3>
+    <a href="{{ url_for('saved') }}" class="link-muted">View all →</a>
+  </div>
+  <div class="saved-mini-grid">
+    {% for r in saved %}
+    <div class="saved-mini-card">
+      <div class="saved-mini-name"><i class="fa-brands fa-github"></i> {{ r.repo_name }}</div>
+      <div class="saved-mini-meta">
+        {% if r.language %}<span class="lang-pill">{{ r.language }}</span>{% endif %}
+        <span>⭐ {{ r.stars }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function setQuery(q) { document.getElementById('searchInput').value = q; doSearch(); }
+
+async function doSearch() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) return;
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('insight-box').style.display = 'none';
+  document.getElementById('results-header').style.display = 'none';
+  document.getElementById('repoGrid').innerHTML = '';
+  document.getElementById('searchBtn').disabled = true;
+  try {
+    const res  = await fetch('/analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({query}) });
+    const data = await res.json();
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('searchBtn').disabled = false;
+    if (data.error) { showToast(data.error, 'error'); return; }
+    if (data.insight) {
+      document.getElementById('insight-text').innerHTML = data.insight;
+      document.getElementById('insight-box').style.display = 'flex';
+    }
+    if (data.repos && data.repos.length) {
+      document.getElementById('results-header').style.display = 'flex';
+      document.getElementById('results-count').textContent = data.repos.length + ' found';
+      renderRepos(data.repos);
+    }
+  } catch(e) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('searchBtn').disabled = false;
+    showToast('Server error. Try again.', 'error');
+  }
+}
+
+function renderRepos(repos) {
+  const grid = document.getElementById('repoGrid');
+  grid.innerHTML = '';
+  repos.forEach((r, i) => {
+    const topicsHtml = r.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const licenseHtml = r.license ? `<span class="license-pill">${r.license}</span>` : '';
+    const card = `
+    <div class="repo-card" style="animation-delay:${i*0.06}s">
+      <div class="repo-card-top">
+        <div class="repo-name"><i class="fa-brands fa-github"></i> ${r.name}</div>
+        <button class="save-btn" title="Save repo" onclick="saveRepo(this, ${JSON.stringify(r).replace(/"/g,'&quot;')})">
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+      </div>
+      <p class="repo-desc">${r.description}</p>
+      ${topicsHtml ? `<div class="repo-topics">${topicsHtml}</div>` : ''}
+      <div class="repo-meta">
+        <span><i class="fa-solid fa-star"></i> ${r.stars.toLocaleString()}</span>
+        <span><i class="fa-solid fa-code-fork"></i> ${r.forks.toLocaleString()}</span>
+        <span><i class="fa-solid fa-eye"></i> ${r.watchers.toLocaleString()}</span>
+        <span><i class="fa-solid fa-circle-dot"></i> ${r.open_issues}</span>
+        ${r.language !== 'Unknown' ? `<span><i class="fa-solid fa-code"></i> ${r.language}</span>` : ''}
+        <span class="repo-date"><i class="fa-regular fa-calendar"></i> ${r.updated}</span>
+        ${licenseHtml}
+      </div>
+      <a href="${r.url}" target="_blank" class="repo-link">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>`;
+    grid.insertAdjacentHTML('beforeend', card);
+  });
+}
+
+async function saveRepo(btn, repo) {
+  const res  = await fetch('/save_repo', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({name:repo.name,url:repo.url,stars:repo.stars,language:repo.language,description:repo.description})});
+  const data = await res.json();
+  if (data.status === 'saved') {
+    btn.innerHTML = '<i class="fa-solid fa-bookmark"></i>'; btn.classList.add('saved');
+    showToast('Repository saved!', 'success');
+  } else if (data.status === 'already_saved') {
+    showToast('Already saved!', 'info');
+  }
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+</script>
+{% endblock %}

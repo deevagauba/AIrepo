@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-split-left">
+    <div class="auth-brand-big">
+      <div class="brand-icon-lg"><i class="fa-solid fa-code-branch"></i></div>
+      <h1>Repo<span class="brand-ai">AI</span></h1>
+      <p>Join thousands of developers exploring GitHub smarter. Free forever — no credit card required.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feat"><i class="fa-solid fa-bolt"></i> Instant GitHub search</div>
+      <div class="auth-feat"><i class="fa-solid fa-database"></i> SQLite3 powered storage</div>
+      <div class="auth-feat"><i class="fa-solid fa-bookmark"></i> Save & track repos</div>
+      <div class="auth-feat"><i class="fa-solid fa-infinity"></i> Free forever</div>
+    </div>
+  </div>
+  <div class="auth-split-right">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2 class="auth-title">Create account</h2>
+        <p class="auth-sub">Start analyzing repos in seconds</p>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <div class="field-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" name="name" placeholder="John Doe" required autocomplete="name">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Password <span class="hint-text">(min. 6 characters)</span></label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" name="password" placeholder="••••••••" required id="pw1">
+            <button type="button" class="toggle-pw" onclick="togglePw(this)"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" name="confirm" placeholder="••••••••" required id="pw2">
+          </div>
+        </div>
+        <div class="pw-strength" id="pwStrength" style="display:none">
+          <div class="pw-bar"><div class="pw-fill" id="pwFill"></div></div>
+          <span id="pwLabel">Weak</span>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="{{ url_for('login') }}">Sign in →</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function togglePw(btn) {
+  const input = btn.previousElementSibling;
+  input.type = input.type === 'text' ? 'password' : 'text';
+  btn.innerHTML = input.type === 'text' ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+}
+document.getElementById('pw1').addEventListener('input', function() {
+  const v = this.value; const s = document.getElementById('pwStrength');
+  const f = document.getElementById('pwFill'); const l = document.getElementById('pwLabel');
+  s.style.display = v.length ? 'flex' : 'none';
+  let score = 0;
+  if (v.length >= 6) score++;
+  if (v.length >= 10) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^a-zA-Z0-9]/.test(v)) score++;
+  const colors = ['#ef4444','#f97316','#f59e0b','#10b981','#10b981'];
+  const labels = ['Very Weak','Weak','Fair','Strong','Very Strong'];
+  f.style.width = (score * 20) + '%';
+  f.style.background = colors[score - 1] || '#ef4444';
+  l.textContent = labels[score - 1] || 'Very Weak';
+  l.style.color = colors[score - 1] || '#ef4444';
+});
+</script>
+{% endblock %}
